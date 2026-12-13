@@ -36,8 +36,8 @@ trait Help
         $options = [];
         $expectedOptions = $cli->getExpectedOptions();
 
-        usort($expectedOptions, function ($a, $b) {
-            return $a['names'][0] <=> $b['names'][0];
+        usort($expectedOptions, function ($first, $second) {
+            return $first['names'][0] <=> $second['names'][0];
         });
 
         foreach ($expectedOptions as $option) {
