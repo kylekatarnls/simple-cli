@@ -50,7 +50,7 @@ jobs:
         files: clover.xml
 
     - name: Codecov
-      if: matrix.coverage
+      if: matrix.php == '8.6'
       uses: codecov/codecov-action@v7
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
