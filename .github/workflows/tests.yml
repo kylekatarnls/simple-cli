@@ -49,11 +49,15 @@ jobs:
         token: ${{ secrets.QLTY_COVERAGE_TOKEN }}
         files: clover.xml
 
-    - name: Coverage
+    - name: Codecov
+      if: matrix.coverage
+      uses: codecov/codecov-action@v7
+      with:
+        token: ${{ secrets.CODECOV_TOKEN }}
+
+    - name: Codacy
       if: matrix.php == '8.6'
-      run: |
-        bash <(curl -s https://codecov.io/bash);
-        bash <(curl -Ls https://coverage.codacy.com/get.sh) report -r coverage.xml
+      run: bash <(curl -Ls https://coverage.codacy.com/get.sh) report -r coverage.xml
       env:
         CODACY_PROJECT_TOKEN: ${{ secrets.CODACY_PROJECT_TOKEN }}
         PHP_VERSION: ${{ matrix.php }}
