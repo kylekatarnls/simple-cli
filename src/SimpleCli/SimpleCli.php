@@ -312,9 +312,7 @@ abstract class SimpleCli implements Writer
      * @param array<string, mixed> $commands
      * @param string               $command
      *
-     * @psalm-return class-string|null
-     *
-     * @return string|null
+     * @return class-string|null
      */
     private function getCommandClassFromName(array $commands, string $command): ?string
     {
@@ -333,9 +331,7 @@ abstract class SimpleCli implements Writer
     }
 
     /**
-     * @param string $commandClass
-     *
-     * @psalm-param class-string $commandClass
+     * @param class-string $commandClass
      *
      * @return Command|null
      */
@@ -343,8 +339,6 @@ abstract class SimpleCli implements Writer
     {
         /**
          * @var Command $commander
-         *
-         * @psalm-var Command $commander
          */
         $commander = new $commandClass();
 

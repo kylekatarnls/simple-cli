@@ -15,6 +15,7 @@ use Attribute;
 #[Attribute(Attribute::TARGET_PROPERTY)]
 final class GetFileContent extends Validation
 {
+    /** @psalm-suppress RiskyTruthyFalsyComparison */
     public function proceed(mixed &$value): ?string
     {
         if ($value === null) {

@@ -19,7 +19,10 @@ $rules = [
     'no_unneeded_control_parentheses' => true,
     'no_unused_imports' => true,
     'no_whitespace_in_blank_line' => true,
-    'ordered_imports' => true,
+    'ordered_imports' => [
+        'imports_order' => ['class', 'function', 'const'],
+    ],
+    'blank_line_between_import_groups' => true,
     'phpdoc_align' => false,
     'phpdoc_indent' => true,
     'general_phpdoc_tag_rename' => true,

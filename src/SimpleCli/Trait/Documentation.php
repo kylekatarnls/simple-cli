@@ -34,16 +34,14 @@ trait Documentation
     /**
      * Get PHP comment doc block content of a given class.
      *
-     * @param string $className
-     *
-     * @psalm-param class-string $className
+     * @param class-string $className
      *
      * @return string
      */
     public function extractClassNameDescription(string $className): string
     {
         try {
-            /** @psalm-var class-string $className */
+            /** @var class-string $className */
             $doc = (new ReflectionClass($className))->getDocComment();
         } catch (ReflectionException) {
             $doc = null;

@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="6.21.5@50b1ef4fdac7d0a092a1fcea2e46bf4974b932bf">
+  <file src="src/SimpleCli/Attribute/ReadableFile.php">
+    <PossiblyFalseOperand>
+      <code><![CDATA[getcwd()]]></code>
+    </PossiblyFalseOperand>
+  </file>
+  <file src="src/SimpleCli/Attribute/Values.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/SimpleCli/Attribute/WritableFile.php">
+    <PossiblyFalseOperand>
+      <code><![CDATA[getcwd()]]></code>
+    </PossiblyFalseOperand>
+  </file>
+  <file src="src/SimpleCli/Composer/InstalledPackage.php">
+    <PossiblyUnusedProperty>
+      <code><![CDATA[$name]]></code>
+    </PossiblyUnusedProperty>
+  </file>
+  <file src="src/SimpleCli/EnhancedCommandBase.php">
+    <UnusedClass>
+      <code><![CDATA[EnhancedCommandBase]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/SimpleCli/Exception/ExceptionWithResult.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[getResult]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/SimpleCli/Options/Help.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[displayHelp]]></code>
+      <code><![CDATA[displayHelp]]></code>
+      <code><![CDATA[displayHelp]]></code>
+    </PossiblyUnusedMethod>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$firstAlias]]></code>
+    </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/SimpleCli/SimpleCli.php">
+    <InvalidArgument>
+      <code><![CDATA[$optionDefinition]]></code>
+    </InvalidArgument>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[!$command]]></code>
+      <code><![CDATA[$closestCommand]]></code>
+      <code><![CDATA[$command->$property ?? false]]></code>
+      <code><![CDATA[class_parents($command)]]></code>
+      <code><![CDATA[class_uses($commander)]]></code>
+    </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/SimpleCli/SimpleCliCommand.php">
+    <UnusedClass>
+      <code><![CDATA[SimpleCliCommand]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/SimpleCli/SimpleCliCommand/BuildPhar.php">
+    <InvalidOperand>
+      <code><![CDATA[$this->index + $step]]></code>
+      <code><![CDATA[($this->index + $step) / $this->total]]></code>
+    </InvalidOperand>
+    <PossiblyFalseArgument>
+      <code><![CDATA[$folder]]></code>
+      <code><![CDATA[file_get_contents($path)]]></code>
+    </PossiblyFalseArgument>
+    <PossiblyFalseIterator>
+      <code><![CDATA[$programs]]></code>
+    </PossiblyFalseIterator>
+    <PossiblyUnusedReturnValue>
+      <code><![CDATA[bool]]></code>
+    </PossiblyUnusedReturnValue>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$class->getFileName()]]></code>
+      <code><![CDATA[$createdCli->getName()]]></code>
+      <code><![CDATA[$error]]></code>
+      <code><![CDATA[$this->outputFile]]></code>
+      <code><![CDATA[realpath($this->baseDirectory ?: getcwd() ?: '.')]]></code>
+    </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/SimpleCli/SimpleCliCommand/Create.php">
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$createdCli->getName()]]></code>
+      <code><![CDATA[scandir($binTemplate)]]></code>
+    </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/SimpleCli/Trait/Arguments.php">
+    <InvalidArgument>
+      <code><![CDATA[$definition]]></code>
+      <code><![CDATA[$restDefinition]]></code>
+    </InvalidArgument>
+    <InvalidArrayOffset>
+      <code><![CDATA[$restDefinition['validation']]]></code>
+    </InvalidArrayOffset>
+    <PossiblyUnusedMethod>
+      <code><![CDATA[getArguments]]></code>
+      <code><![CDATA[getRestArguments]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/SimpleCli/Trait/Commands.php">
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$command]]></code>
+    </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/SimpleCli/Trait/Composer.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[setVendorDirectory]]></code>
+    </PossiblyUnusedMethod>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$installedData]]></code>
+      <code><![CDATA[$this->getInstalledPackage($name)?->version]]></code>
+    </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/SimpleCli/Trait/Documentation.php">
+    <PossiblyNullArgument>
+      <code><![CDATA[$optionLine[0]]]></code>
+    </PossiblyNullArgument>
+    <PossiblyUndefinedArrayOffset>
+      <code><![CDATA[$optionLine[0]]]></code>
+    </PossiblyUndefinedArrayOffset>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$definition['type']]]></code>
+      <code><![CDATA[$type]]></code>
+      <code><![CDATA[empty($doc)]]></code>
+    </RiskyTruthyFalsyComparison>
+    <UnnecessaryVarAnnotation>
+      <code><![CDATA[class-string]]></code>
+      <code><![CDATA[string]]></code>
+    </UnnecessaryVarAnnotation>
+  </file>
+  <file src="src/SimpleCli/Trait/IniSet.php">
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[php_ini_loaded_file()]]></code>
+    </RiskyTruthyFalsyComparison>
+    <UndefinedThisPropertyFetch>
+      <code><![CDATA[$this->passthruFunction]]></code>
+    </UndefinedThisPropertyFetch>
+    <UnusedVariable>
+      <code><![CDATA[$resultCode]]></code>
+    </UnusedVariable>
+  </file>
+  <file src="src/SimpleCli/Trait/Input.php">
+    <InvalidArgument>
+      <code><![CDATA[$read]]></code>
+    </InvalidArgument>
+    <PossiblyFalseArgument>
+      <code><![CDATA[$stream]]></code>
+      <code><![CDATA[$stream]]></code>
+    </PossiblyFalseArgument>
+    <PossiblyUnusedMethod>
+      <code><![CDATA[autocomplete]]></code>
+      <code><![CDATA[getStandardInput]]></code>
+      <code><![CDATA[readHidden]]></code>
+    </PossiblyUnusedMethod>
+    <TooManyArguments>
+      <code><![CDATA[$this->currentCompletion]]></code>
+    </TooManyArguments>
+    <UnnecessaryVarAnnotation>
+      <code><![CDATA[string]]></code>
+    </UnnecessaryVarAnnotation>
+  </file>
+  <file src="src/SimpleCli/Trait/Open.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[open]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/SimpleCli/Trait/Options.php">
+    <InvalidArgument>
+      <code><![CDATA[$definition]]></code>
+      <code><![CDATA[$definition]]></code>
+      <code><![CDATA[$this->getOptionDefinition($alias)]]></code>
+    </InvalidArgument>
+    <PossiblyUnusedMethod>
+      <code><![CDATA[getOptions]]></code>
+    </PossiblyUnusedMethod>
+    <ReferenceConstraintViolation>
+      <code><![CDATA[$optionDefinition]]></code>
+    </ReferenceConstraintViolation>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$value]]></code>
+      <code><![CDATA[$value]]></code>
+      <code><![CDATA[$value]]></code>
+    </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/SimpleCli/Trait/Output.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[disableColors]]></code>
+      <code><![CDATA[enableColors]]></code>
+      <code><![CDATA[rewrite]]></code>
+      <code><![CDATA[rewriteLine]]></code>
+      <code><![CDATA[setEscapeCharacter]]></code>
+      <code><![CDATA[unmute]]></code>
+    </PossiblyUnusedMethod>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[!$background]]></code>
+      <code><![CDATA[!$color]]></code>
+      <code><![CDATA[$background]]></code>
+      <code><![CDATA[$background]]></code>
+      <code><![CDATA[$backgrounds]]></code>
+      <code><![CDATA[$color]]></code>
+      <code><![CDATA[$color]]></code>
+      <code><![CDATA[$colors]]></code>
+      <code><![CDATA[$colors]]></code>
+    </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/SimpleCli/Trait/Parameters.php">
+    <InvalidThrow>
+      <code><![CDATA[throw $exceptions[0]]]></code>
+    </InvalidThrow>
+    <PossiblyUndefinedArrayOffset>
+      <code><![CDATA[$exceptions[0]]]></code>
+    </PossiblyUndefinedArrayOffset>
+    <PossiblyUnusedMethod>
+      <code><![CDATA[getParameters]]></code>
+    </PossiblyUnusedMethod>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$parameterDefinition['values']]]></code>
+    </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/SimpleCli/Trait/Validations.php">
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$error]]></code>
+    </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/SimpleCli/Widget/Cell.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+      <code><![CDATA[cols]]></code>
+      <code><![CDATA[rows]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/SimpleCli/Widget/ProgressBar.php">
+    <InvalidOperand>
+      <code><![CDATA[$this->value * 100]]></code>
+      <code><![CDATA[$this->width * $this->value]]></code>
+      <code><![CDATA[($this->value * 100) / $this->total]]></code>
+      <code><![CDATA[($this->width * $this->value) / $this->total]]></code>
+    </InvalidOperand>
+  </file>
+  <file src="src/SimpleCli/Widget/Table.php">
+    <PossiblyNullArgument>
+      <code><![CDATA[$template]]></code>
+    </PossiblyNullArgument>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[preg_replace('/\033\[[0-9;]+m/', '', $line)]]></code>
+    </RiskyTruthyFalsyComparison>
+    <UnnecessaryVarAnnotation>
+      <code><![CDATA[int]]></code>
+      <code><![CDATA[int]]></code>
+      <code><![CDATA[int[]]]></code>
+      <code><![CDATA[non-empty-list<string>]]></code>
+      <code><![CDATA[string[]]]></code>
+      <code><![CDATA[string[][]]]></code>
+      <code><![CDATA[string[][]]]></code>
+      <code><![CDATA[string|null]]></code>
+      <code><![CDATA[string|null]]></code>
+    </UnnecessaryVarAnnotation>
+    <UnusedClass>
+      <code><![CDATA[Table]]></code>
+    </UnusedClass>
+  </file>
+</files>

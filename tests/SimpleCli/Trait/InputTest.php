@@ -234,7 +234,7 @@ class InputTest extends TraitsTestCase
                 ? [
                     'shell' => [],
                     'bat'   => [
-                        realpath(__DIR__.'/../../../src/SimpleCli/Traits').'/../../../bin/prompt_win.bat',
+                        realpath(__DIR__.'/../../../src/SimpleCli/Trait').'/../../../bin/prompt_win.bat',
                     ],
                 ]
                 : [
