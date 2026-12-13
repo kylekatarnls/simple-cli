@@ -34,8 +34,13 @@ trait Help
         }
 
         $options = [];
+        $expectedOptions = $cli->getExpectedOptions();
 
-        foreach ($cli->getExpectedOptions() as $option) {
+        usort($expectedOptions, function ($first, $second) {
+            return $first['names'][0] <=> $second['names'][0];
+        });
+
+        foreach ($expectedOptions as $option) {
             $option['names'] ??= [];
             $aliases = array_filter(
                 $option['names'],

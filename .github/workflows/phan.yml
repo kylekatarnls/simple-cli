@@ -12,12 +12,12 @@ jobs:
 
     strategy:
       matrix:
-        php: ['8.0']
+        php: ['8.6']
 
     name: Phan
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
 
     - name: Setup PHP
       uses: shivammathur/setup-php@v2
@@ -29,14 +29,14 @@ jobs:
 
     - name: Cache Composer packages
       id: composer-cache
-      uses: actions/cache@v2
+      uses: actions/cache@v6
       with:
         path: vendor
         key: phan-v2-${{ runner.os }}-php${{ matrix.php }}-${{ hashFiles('**/composer.lock') }}
 
     - name: Install dependencies
       if: steps.composer-cache.outputs.cache-hit != 'true'
-      run: composer update --prefer-dist --no-progress --no-suggest ${{ matrix.composerOptions }}
+      run: composer update --prefer-dist --no-progress ${{ matrix.composerOptions }}
 
     - name: Phan
       run: composer phan;

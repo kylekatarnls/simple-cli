@@ -24,7 +24,10 @@ abstract class TestCase extends FrameworkTestCase
     protected static function invoke(object $object, string $method, ...$arguments): mixed
     {
         $reflection = (new ReflectionClass(get_class($object)))->getMethod($method);
-        $reflection->setAccessible(true);
+
+        if (PHP_VERSION_ID < 80100) {
+            $reflection->setAccessible(true);
+        }
 
         return $reflection->invokeArgs($object, $arguments);
     }

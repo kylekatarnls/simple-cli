@@ -6,10 +6,11 @@ namespace SimpleCli\Widget;
 
 use Closure;
 use InvalidArgumentException;
-use function preg_match;
 use SimpleCli\Widget\Traits\TableOutput;
 use SimpleCli\Widget\Traits\TableSpan;
 use Stringable;
+
+use function preg_match;
 
 /**
  * @SuppressWarnings(PHPMD.TooManyFields)
@@ -125,9 +126,7 @@ class Table
     }
 
     /**
-     * @return array
-     *
-     * @psalm-return array{
+     * @return array{
      *     list<list<array{null|string, null|string, non-empty-list<string>, non-empty-list<int>, int, int}>>,
      *     array<int, int>
      * }
@@ -136,7 +135,7 @@ class Table
     {
         $columnsSizes = [];
         $data = [];
-        /** @psalm-var array<int, array<int, true>> $spannedCells */
+        /** @var array<int, array<int, true>> $spannedCells */
         $spannedCells = [];
 
         foreach ($this->source as $key => $row) {
@@ -257,6 +256,8 @@ class Table
     /**
      * @psalm-suppress PossiblyNullOperand
      *
+     * @psalm-type Cell = array{null|string, null|string, list<string>, list<false|int>, int, int}
+     *
      * @param array<int, array<int, true>> $spannedCells record of spanned cells for next/from previous rows
      * @param array                        $row          list of cells as [align, text-lines, lines-lengths, colspan]
      * @param int[]                        $columnsSizes calculated sizes of each columns
@@ -264,8 +265,8 @@ class Table
      * @param string                       $center       border between cells
      * @param string                       $right        right end border
      *
-     * @psalm-param list<array{null|string, null|string, list<string>, list<false|int>, int, int}> $row
-     * @psalm-param array<int, int>                                                                $columnsSizes
+     * @psalm-param list<Cell>      $row          @phan-suppress-current-line PhanCommentDuplicateParam
+     * @psalm-param array<int, int> $columnsSizes @phan-suppress-current-line PhanCommentDuplicateParam
      */
     protected function addRowToOutput(
         array &$spannedCells,
@@ -311,10 +312,12 @@ class Table
                  * @var int[]       $lengths
                  * @var int         $colSpan
                  * @var int         $rowSpan
+                 *
+                 * @psalm-suppress InvalidArrayOffset
                  */
                 [$horizontalAlign, $verticalAlign, $text, $lengths, $colSpan, $rowSpan] = $row[$cellIndex - $columnSkip]
                     ?? [null, null, [], [], 1, 1];
-                $firstLine = (int) (($textHeight - count($text)) * $this->getTopPad($verticalAlign));
+                $firstLine = (int) (((float) ($textHeight - count($text))) * $this->getTopPad($verticalAlign));
                 $lineIndex = $textY - $firstLine;
                 $this->recordSpan($spannedCells, $colSpan, $rowSpan);
 
@@ -328,10 +331,9 @@ class Table
                         }, range($cellIndex + 1, $cellIndex + $colSpan)));
                 }
 
-                /** @var int $size */
                 $this->addToOutput(
                     $firstBorder.
-                    $this->pad($text[$lineIndex] ?? '', $lengths[$lineIndex] ?? 0, $size, $horizontalAlign)
+                    $this->pad($text[$lineIndex] ?? '', $lengths[$lineIndex] ?? 0, $size, $horizontalAlign),
                 );
             }
 
@@ -344,11 +346,13 @@ class Table
     /**
      * @psalm-suppress PossiblyNullOperand
      *
+     * @phan-suppress PhanTypeMismatchDeclaredParam
+     *
      * @param Closure     $split
      * @param string|null $footer
      * @param int[]       $columnsSizes
      *
-     * @psalm-param Closure(string): string[][] $split
+     * @psalm-param Closure(string): string[][] $split @phan-suppress-current-line PhanCommentDuplicateParam
      */
     protected function addFooterToOutput(Closure $split, ?string $footer, array $columnsSizes): void
     {
@@ -365,7 +369,10 @@ class Table
 
     protected function pad(string $text, int $currentLength, int $expectedLength, ?string $align): string
     {
-        $leftFillLength = (int) max(0, (($expectedLength - $currentLength) * $this->getLeftPad($align)));
+        $leftFillLength = (int) max(
+            0,
+            ((float) ($expectedLength - $currentLength)) * $this->getLeftPad($align),
+        );
 
         return $this->fill($leftFillLength).
             $text.

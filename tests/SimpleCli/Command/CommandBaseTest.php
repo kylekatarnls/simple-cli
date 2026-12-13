@@ -13,6 +13,7 @@ class CommandBaseTest extends TestCase
 {
     /**
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     *
      * @covers ::run
      */
     public function testRun(): void

@@ -14,6 +14,7 @@ class BadCommand implements Command
 {
     /**
      * @argument
+     *
      * @option
      *
      * Hybrid not allowed.

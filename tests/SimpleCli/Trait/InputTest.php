@@ -174,7 +174,7 @@ class InputTest extends TraitsTestCase
                 $this->displayMessage($message);
             }
 
-            public function write(string $text = '', string $color = null, string $background = null): void
+            public function write(string $text = '', ?string $color = null, ?string $background = null): void
             {
                 $this->output[] = [$text, $color, $background];
             }
@@ -234,7 +234,7 @@ class InputTest extends TraitsTestCase
                 ? [
                     'shell' => [],
                     'bat'   => [
-                        realpath(__DIR__.'/../../../src/SimpleCli/Traits').'/../../../bin/prompt_win.bat',
+                        realpath(__DIR__.'/../../../src/SimpleCli/Trait').'/../../../bin/prompt_win.bat',
                     ],
                 ]
                 : [
