@@ -256,6 +256,8 @@ class Table
     /**
      * @psalm-suppress PossiblyNullOperand
      *
+     * @psalm-type Cell = array{null|string, null|string, list<string>, list<false|int>, int, int}
+     *
      * @param array<int, array<int, true>> $spannedCells record of spanned cells for next/from previous rows
      * @param array                        $row          list of cells as [align, text-lines, lines-lengths, colspan]
      * @param int[]                        $columnsSizes calculated sizes of each columns
@@ -263,8 +265,8 @@ class Table
      * @param string                       $center       border between cells
      * @param string                       $right        right end border
      *
-     * @psalm-param list<array{null|string, null|string, list<string>, list<false|int>, int, int}> $row          @phan-suppress-current-line PhanCommentDuplicateParam
-     * @psalm-param array<int, int>                                                                $columnsSizes @phan-suppress-current-line PhanCommentDuplicateParam
+     * @psalm-param list<Cell>      $row          @phan-suppress-current-line PhanCommentDuplicateParam
+     * @psalm-param array<int, int> $columnsSizes @phan-suppress-current-line PhanCommentDuplicateParam
      */
     protected function addRowToOutput(
         array &$spannedCells,
