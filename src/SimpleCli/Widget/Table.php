@@ -256,8 +256,6 @@ class Table
     /**
      * @psalm-suppress PossiblyNullOperand
      *
-     * @phan-suppress PhanCommentDuplicateParam
-     *
      * @param array<int, array<int, true>> $spannedCells record of spanned cells for next/from previous rows
      * @param array                        $row          list of cells as [align, text-lines, lines-lengths, colspan]
      * @param int[]                        $columnsSizes calculated sizes of each columns
@@ -265,8 +263,8 @@ class Table
      * @param string                       $center       border between cells
      * @param string                       $right        right end border
      *
-     * @psalm-param list<array{null|string, null|string, list<string>, list<false|int>, int, int}> $row
-     * @psalm-param array<int, int>                                                                $columnsSizes
+     * @psalm-param list<array{null|string, null|string, list<string>, list<false|int>, int, int}> $row          @phan-suppress-current-line PhanCommentDuplicateParam
+     * @psalm-param array<int, int>                                                                $columnsSizes @phan-suppress-current-line PhanCommentDuplicateParam
      */
     protected function addRowToOutput(
         array &$spannedCells,
@@ -346,13 +344,12 @@ class Table
      * @psalm-suppress PossiblyNullOperand
      *
      * @phan-suppress PhanTypeMismatchDeclaredParam
-     * @phan-suppress PhanCommentDuplicateParam
      *
      * @param Closure     $split
      * @param string|null $footer
      * @param int[]       $columnsSizes
      *
-     * @psalm-param Closure(string): string[][] $split
+     * @psalm-param Closure(string): string[][] $split @phan-suppress-current-line PhanCommentDuplicateParam
      */
     protected function addFooterToOutput(Closure $split, ?string $footer, array $columnsSizes): void
     {
