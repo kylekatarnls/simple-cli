@@ -6,10 +6,11 @@ namespace SimpleCli\Widget;
 
 use Closure;
 use InvalidArgumentException;
-use function preg_match;
 use SimpleCli\Widget\Traits\TableOutput;
 use SimpleCli\Widget\Traits\TableSpan;
 use Stringable;
+
+use function preg_match;
 
 /**
  * @SuppressWarnings(PHPMD.TooManyFields)
@@ -365,7 +366,7 @@ class Table
 
     protected function pad(string $text, int $currentLength, int $expectedLength, ?string $align): string
     {
-        $leftFillLength = (int) max(0, (($expectedLength - $currentLength) * $this->getLeftPad($align)));
+        $leftFillLength = (int) max(0, ($expectedLength - $currentLength) * $this->getLeftPad($align));
 
         return $this->fill($leftFillLength).
             $text.

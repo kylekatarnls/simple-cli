@@ -20,6 +20,7 @@ class DemoCommand implements Command
 
     /**
      * @option
+     *
      * @values hello, hi, bye
      *
      * Append a prefix to $sentence.
