@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace SimpleCli\Composer;
 
+use AllowDynamicProperties;
+
+#[AllowDynamicProperties]
 class InstalledPackage
 {
     /**

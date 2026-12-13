@@ -2,6 +2,7 @@
 
 namespace Tests\SimpleCli\Command;
 
+use Closure;
 use Tests\SimpleCli\DemoApp\FileCli;
 use Tests\SimpleCli\TestCase;
 
@@ -25,52 +26,53 @@ class ReadableFileTest extends TestCase
 
         static::assertOutput(
             'copy '.__FILE__.' to '.sys_get_temp_dir().DIRECTORY_SEPARATOR."out\n",
-            static function () {
-                $wd = getcwd();
-                chdir(sys_get_temp_dir());
+            self::withTempDir(static function () {
                 $command = new FileCli();
                 $command('file', 'copy', '-i', __FILE__, '-o', 'out');
-                chdir($wd);
-            },
+            }),
         );
 
         static::assertOutput(
             'copy '.sys_get_temp_dir().DIRECTORY_SEPARATOR.'dup.txt to '.
             sys_get_temp_dir().DIRECTORY_SEPARATOR."out\n",
-            static function () {
+            self::withTempDir(static function () {
                 copy(__FILE__, sys_get_temp_dir().DIRECTORY_SEPARATOR.'dup.txt');
-                $wd = getcwd();
-                chdir(sys_get_temp_dir());
                 $command = new FileCli();
                 $command('file', 'copy', '-i', 'dup.txt', '-o', 'out');
-                chdir($wd);
-            },
+            }),
         );
 
         static::assertOutput(
             '[ESCAPE][0;31mValidation failed for inputFile: '.
             var_export('i-do-not-exist/dup.txt', true).
             ' is not a readable file path.[ESCAPE][0m',
-            static function () {
-                $wd = getcwd();
-                chdir(sys_get_temp_dir());
+            self::withTempDir(static function () {
                 $command = new FileCli();
                 $command('file', 'copy', '-i', 'i-do-not-exist/dup.txt', '-o', 'out');
-                chdir($wd);
-            },
+            }),
         );
 
         static::assertOutput(
             '[ESCAPE][0;31mValidation failed for outputFile: '.
             var_export('i-do-not-exist/out', true).
             ' is not a writable file path.[ESCAPE][0m',
-            static function () {
-                $wd = getcwd();
-                chdir(sys_get_temp_dir());
+            self::withTempDir(static function () {
                 $command = new FileCli();
                 $command('file', 'copy', '-i', 'dup.txt', '-o', 'i-do-not-exist/out');
-                chdir($wd);
-            },
+            }),
         );
+    }
+
+    private static function withTempDir(Closure $callback): Closure
+    {
+        return static function () use ($callback): void {
+            $workingDirectory = getcwd();
+            chdir(sys_get_temp_dir());
+            $callback();
+
+            if (is_string($workingDirectory)) {
+                chdir($workingDirectory);
+            }
+        };
     }
 }

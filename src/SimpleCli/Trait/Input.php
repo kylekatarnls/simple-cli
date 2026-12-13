@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace SimpleCli\Trait;
 
 use Closure;
+use PHPMD\Attribute\SuppressWarnings;
+use PHPMD\Rule\Naming\LongVariable;
 use RuntimeException;
 use SimpleCli\Exception\UnableToReadException;
 use SimpleCli\Writer;
 
+#[SuppressWarnings(LongVariable::class)]
 trait Input
 {
     /** @var Closure|callable|string[]|null */
