@@ -312,10 +312,12 @@ class Table
                  * @var int[]       $lengths
                  * @var int         $colSpan
                  * @var int         $rowSpan
+                 *
+                 * @psalm-suppress InvalidArrayOffset
                  */
                 [$horizontalAlign, $verticalAlign, $text, $lengths, $colSpan, $rowSpan] = $row[$cellIndex - $columnSkip]
                     ?? [null, null, [], [], 1, 1];
-                $firstLine = (int) (($textHeight - count($text)) * $this->getTopPad($verticalAlign));
+                $firstLine = (int) (((float) ($textHeight - count($text))) * $this->getTopPad($verticalAlign));
                 $lineIndex = $textY - $firstLine;
                 $this->recordSpan($spannedCells, $colSpan, $rowSpan);
 
@@ -329,10 +331,9 @@ class Table
                         }, range($cellIndex + 1, $cellIndex + $colSpan)));
                 }
 
-                /** @var int $size */
                 $this->addToOutput(
                     $firstBorder.
-                    $this->pad($text[$lineIndex] ?? '', $lengths[$lineIndex] ?? 0, $size, $horizontalAlign)
+                    $this->pad($text[$lineIndex] ?? '', $lengths[$lineIndex] ?? 0, $size, $horizontalAlign),
                 );
             }
 
@@ -368,7 +369,10 @@ class Table
 
     protected function pad(string $text, int $currentLength, int $expectedLength, ?string $align): string
     {
-        $leftFillLength = (int) max(0, ($expectedLength - $currentLength) * $this->getLeftPad($align));
+        $leftFillLength = (int) max(
+            0,
+            ((float) ($expectedLength - $currentLength)) * $this->getLeftPad($align),
+        );
 
         return $this->fill($leftFillLength).
             $text.
