@@ -35,7 +35,7 @@ jobs:
 
     - name: Install dependencies
       if: steps.composer-cache.outputs.cache-hit != 'true'
-      run: composer update --prefer-dist --no-progress --no-suggest ${{ matrix.composerOptions }}
+      run: composer update --prefer-dist --no-progress ${{ matrix.composerOptions }}
 
     - name: Psalm
       run: composer psalm;
