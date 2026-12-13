@@ -128,7 +128,7 @@ class Table
     /**
      * @return array
      *
-     * @psalm-return array{
+     * @return array{
      *     list<list<array{null|string, null|string, non-empty-list<string>, non-empty-list<int>, int, int}>>,
      *     array<int, int>
      * }
@@ -137,7 +137,7 @@ class Table
     {
         $columnsSizes = [];
         $data = [];
-        /** @psalm-var array<int, array<int, true>> $spannedCells */
+        /** @var array<int, array<int, true>> $spannedCells */
         $spannedCells = [];
 
         foreach ($this->source as $key => $row) {
@@ -257,6 +257,7 @@ class Table
 
     /**
      * @psalm-suppress PossiblyNullOperand
+     * @phan-suppress-next-line PhanCommentDuplicateParam
      *
      * @param array<int, array<int, true>> $spannedCells record of spanned cells for next/from previous rows
      * @param array                        $row          list of cells as [align, text-lines, lines-lengths, colspan]
@@ -344,6 +345,7 @@ class Table
 
     /**
      * @psalm-suppress PossiblyNullOperand
+     * @phan-suppress PhanTypeMismatchDeclaredParam
      *
      * @param Closure     $split
      * @param string|null $footer
