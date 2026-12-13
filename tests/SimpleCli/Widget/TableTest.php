@@ -315,7 +315,7 @@ class TableTest extends TestCase
                 $table = new Table([
                     ['One', 'Two', 'Three'],
                     [(new Cell('Double-height', Cell::ALIGN_CENTER))->rows(2)->cols(2), 2, 3],
-                    ['Hello'."\nOther", (new Cell('World', null, Cell::ALIGN_MIDDLE))],
+                    ['Hello'."\nOther", new Cell('World', null, Cell::ALIGN_MIDDLE)],
                 ]);
 
                 $cli->write($table);
