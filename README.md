@@ -191,7 +191,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -202,7 +202,7 @@ jobs:
 
       - name: Cache Composer packages
         id: composer-cache
-        uses: actions/cache@v2
+        uses: actions/cache@v6
         with:
           path: vendor
           key: phar-${{ runner.os }}-php${{ matrix.php }}-${{ hashFiles('**/composer.lock') }}
@@ -218,7 +218,7 @@ jobs:
           PHAR_PACKAGE_VERSION: ${{ secrets.GITHUB_REF }}
 
       - name: Upload my-cli.phar
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v7
         with:
           name: my-cli.phar
           path: my-cli.phar

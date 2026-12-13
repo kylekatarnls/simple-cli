@@ -12,12 +12,12 @@ jobs:
 
     strategy:
       matrix:
-        php: ['8.0']
+        php: ['8.6']
 
     name: PHP-CS-Fixer
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
 
     - name: Setup PHP
       uses: shivammathur/setup-php@v2
@@ -28,7 +28,7 @@ jobs:
 
     - name: Cache Composer packages
       id: composer-cache
-      uses: actions/cache@v2
+      uses: actions/cache@v6
       with:
         path: vendor
         key: php-cs-fixer-v2-${{ runner.os }}-php${{ matrix.php }}-${{ hashFiles('**/composer.lock') }}
